@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开发工具箱｜JSON格式化·时间戳转换·Base64·正则测试</title>
+<meta name="description" content="开发工具箱：JSON格式化与校验、时间戳与日期互转（北京时间）、Base64编解码、URL编解码、UUID生成、正则测试、字数统计、颜色转换。全部在本地浏览器运行，数据不上传。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232563eb'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E5%B7%A5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>开发工具箱</h1>
+  <p class="sub">JSON 格式化 · 时间戳转换 · Base64 · 正则测试 —— 全部在本地浏览器运行，数据不上传、无需登录</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="工具切换">
+  <button data-tool="json" class="active">JSON 格式化</button>
+  <button data-tool="time">时间戳转换</button>
+  <button data-tool="base64">Base64</button>
+  <button data-tool="url">URL 编解码</button>
+  <button data-tool="uuid">UUID 生成</button>
+  <button data-tool="regex">正则测试</button>
+  <button data-tool="count">字数统计</button>
+  <button data-tool="color">颜色转换</button>
+</nav>
+
+<main>
+  <!-- JSON -->
+  <section class="panel active" id="panel-json">
+    <h2>JSON 格式化 / 压缩 / 校验</h2>
+    <label>输入 JSON
+      <textarea id="json-input" rows="9" spellcheck="false" placeholder='{"name":"张三","site":"example.com"}'></textarea>
+    </label>
+    <div class="row">
+      <button class="primary" id="json-format">格式化</button>
+      <button id="json-minify">压缩成一行</button>
+      <button id="json-validate">只校验</button>
+      <button id="json-sample">填入示例</button>
+      <label class="inline">缩进
+        <select id="json-indent"><option value="2">2 空格</option><option value="4">4 空格</option><option value="1">1 空格</option></select>
+      </label>
+    </div>
+    <p class="msg" id="json-msg"></p>
+    <label>结果
+      <textarea id="json-output" rows="9" spellcheck="false" readonly placeholder="结果会出现在这里"></textarea>
+    </label>
+    <div class="row"><button data-copy="json-output">复制结果</button></div>
+  </section>
+
+  <!-- 时间戳 -->
+  <section class="panel" id="panel-time">
+    <h2>时间戳 ↔ 日期（北京时间 Asia/Shanghai）</h2>
+    <h3>时间戳 → 日期</h3>
+    <div class="row">
+      <input id="ts-input" inputmode="numeric" placeholder="例如 1735689600 或 1735689600000">
+      <select id="ts-unit">
+        <option value="auto">自动判断秒/毫秒</option>
+        <option value="s">秒</option>
+        <option value="ms">毫秒</option>
+      </select>
+      <button class="primary" id="ts-to-date">转换</button>
+      <button id="ts-now">当前时间</button>
+    </div>
+    <p class="msg" id="ts-msg"></p>
+    <pre class="result" id="ts-result">结果会出现在这里</pre>
+    <h3>日期 → 时间戳（按北京时间）</h3>
+    <div class="row">
+      <input id="date-input" placeholder="例如 2026-01-01 12:00:00">
+      <button class="primary" id="date-to-ts">转换</button>
+    </div>
+    <p class="msg" id="date-msg"></p>
+    <pre class="result" id="date-result">结果会出现在这里</pre>
+  </section>
+
+  <!-- Base64 -->
+  <section class="panel" id="panel-base64">
+    <h2>Base64 编解码（支持中文 UTF-8）</h2>
+    <label>原文 / Base64 文本
+      <textarea id="b64-input" rows="6" spellcheck="false" placeholder="输入要编码的文字，或要解码的 Base64"></textarea>
+    </label>
+    <div class="row">
+      <button class="primary" id="b64-encode">编码</button>
+      <button id="b64-decode">解码</button>
+      <button id="b64-sample">填入示例</button>
+    </div>
+    <p class="msg" id="b64-msg"></p>
+    <label>结果
+      <textarea id="b64-output" rows="6" spellcheck="false" readonly></textarea>
+    </label>
+    <div class="row"><button data-copy="b64-output">复制结果</button></div>
+  </section>
+
+  <!-- URL -->
+  <section class="panel" id="panel-url">
+    <h2>URL 编解码</h2>
+    <label>原文 / 已编码文本
+      <textarea id="url-input" rows="5" spellcheck="false" placeholder="例如：https://example.com/搜索?q=开发 工具"></textarea>
+    </label>
+    <div class="row">
+      <button class="primary" id="url-encode">编码</button>
+      <button id="url-decode">解码</button>
+    </div>
+    <p class="msg" id="url-msg"></p>
+    <label>结果
+      <textarea id="url-output" rows="5" spellcheck="false" readonly></textarea>
+    </label>
+    <div class="row"><button data-copy="url-output">复制结果</button></div>
+  </section>
+
+  <!-- UUID -->
+  <section class="panel" id="panel-uuid">
+    <h2>UUID 生成</h2>
+    <div class="row">
+      <label class="inline">生成数量
+        <input id="uuid-count" type="number" min="1" max="100" value="5">
+      </label>
+      <button class="primary" id="uuid-gen">生成</button>
+      <button data-copy="uuid-output">复制全部</button>
+    </div>
+    <p class="msg" id="uuid-msg"></p>
+    <label>结果（一行一个）
+      <textarea id="uuid-output" rows="8" spellcheck="false" readonly placeholder="点「生成」后出现在这里"></textarea>
+    </label>
+  </section>
+
+  <!-- 正则 -->
+  <section class="panel" id="panel-regex">
+    <h2>正则测试</h2>
+    <div class="row">
+      <input id="regex-pattern" spellcheck="false" placeholder="正则表达式，例如 (\d{4})-(\d{2})-(\d{2})">
+      <input id="regex-flags" class="narrow" spellcheck="false" placeholder="标志位，如 i" value="">
+      <button class="primary" id="regex-run">测试</button>
+      <button id="regex-sample">填入示例</button>
+    </div>
+    <label>待测文本
+      <textarea id="regex-text" rows="6" spellcheck="false" placeholder="粘贴要匹配的文本"></textarea>
+    </label>
+    <p class="msg" id="regex-msg"></p>
+    <h3>高亮预览</h3>
+    <div class="highlight" id="regex-highlight">匹配结果会高亮显示在这里</div>
+    <h3>匹配列表（含捕获组）</h3>
+    <pre class="result" id="regex-result">结果会出现在这里</pre>
+  </section>
+
+  <!-- 字数 -->
+  <section class="panel" id="panel-count">
+    <h2>字数统计</h2>
+    <label>文本（输入即统计）
+      <textarea id="count-input" rows="9" placeholder="在这里粘贴或输入文字"></textarea>
+    </label>
+    <div class="stats" id="count-stats"></div>
+  </section>
+
+  <!-- 颜色 -->
+  <section class="panel" id="panel-color">
+    <h2>颜色转换（HEX ↔ RGB ↔ HSL）</h2>
+    <div class="row">
+      <input id="color-input" spellcheck="false" placeholder="#FF6600 或 rgb(255,102,0) 或 hsl(24,100%,50%)" value="#2563EB">
+      <input id="color-picker" type="color" value="#2563eb" aria-label="取色器">
+      <button class="primary" id="color-run">转换</button>
+    </div>
+    <p class="msg" id="color-msg"></p>
+    <div class="color-wrap">
+      <div class="swatch" id="color-swatch"></div>
+      <pre class="result" id="color-result">结果会出现在这里</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>隐私说明：所有工具都在你的浏览器本地运行，输入内容不会上传到任何服务器，也不会被保存。关掉页面即清空。</p>
+</footer>
+
+<script src="tools.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
